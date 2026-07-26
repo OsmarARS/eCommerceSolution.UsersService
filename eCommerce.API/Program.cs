@@ -24,11 +24,31 @@ builder.Services.AddAutoMapper(typeof(ApplicationUserMappingProfile).Assembly);
 // Fluent validations
 builder.Services.AddFluentValidationAutoValidation();
 
+// Add API explorer services
+builder.Services.AddEndpointsApiExplorer();
+
+// Add swagger generation services
+builder.Services.AddSwaggerGen();
+
+// Add cors services
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(builder =>
+    {
+        builder.WithOrigins("http://localhost:4200")
+            .AllowAnyMethod()
+            .AllowAnyHeader();
+    });
+});
+
 // Build the web application
 var app = builder.Build();
 
 app.UseExceptionHandlingMiddleware();
 app.UseRouting();
+app.UseSwagger();
+app.UseSwaggerUI();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
